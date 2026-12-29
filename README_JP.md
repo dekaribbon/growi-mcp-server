@@ -265,7 +265,7 @@ GROWI インスタンスへの認証にカスタム HTTP ヘッダーが必要�
 
 ```bash
 # Cloudflare Access の例
-GROWI_CUSTOM_HEADERS_1={"CF-Access-Client-Id":"your-client-id","CF-Access-Client-Secret":"your-client-secret"}
+GROWI_CUSTOM_HEADERS_1='{"CF-Access-Client-Id":"your-client-id","CF-Access-Client-Secret":"your-client-secret"}'
 ```
 
 - 値は文字列キーと文字列値を持つ有効な JSON オブジェクトである必要があります。

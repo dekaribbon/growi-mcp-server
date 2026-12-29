@@ -271,7 +271,7 @@ When a GROWI instance requires custom HTTP headers for authentication (e.g. Clou
 
 ```bash
 # Example for Cloudflare Access
-GROWI_CUSTOM_HEADERS_1={"CF-Access-Client-Id":"your-client-id","CF-Access-Client-Secret":"your-client-secret"}
+GROWI_CUSTOM_HEADERS_1='{"CF-Access-Client-Id":"your-client-id","CF-Access-Client-Secret":"your-client-secret"}'
 ```
 
 - The value must be a valid JSON object with string keys and string values.

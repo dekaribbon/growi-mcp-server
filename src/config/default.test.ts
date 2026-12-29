@@ -380,6 +380,51 @@ describe('config/default.ts', () => {
         await import('./default');
       }).rejects.toThrow('Invalid GROWI custom headers configuration for app 1');
     });
+
+    it('should throw error when a custom header name contains a colon', async () => {
+      // Arrange
+      process.env = {
+        GROWI_APP_NAME_1: 'test-app',
+        GROWI_BASE_URL_1: 'https://example.com',
+        GROWI_API_TOKEN_1: 'token123',
+        GROWI_CUSTOM_HEADERS_1: '{"X-Bad:Name": "value"}',
+      };
+
+      // Act & Assert
+      await expect(async () => {
+        await import('./default');
+      }).rejects.toThrow('header name "X-Bad:Name" is invalid');
+    });
+
+    it('should throw error when a custom header name contains CR/LF', async () => {
+      // Arrange
+      process.env = {
+        GROWI_APP_NAME_1: 'test-app',
+        GROWI_BASE_URL_1: 'https://example.com',
+        GROWI_API_TOKEN_1: 'token123',
+        GROWI_CUSTOM_HEADERS_1: '{"X-Bad\\r\\nInjected": "value"}',
+      };
+
+      // Act & Assert
+      await expect(async () => {
+        await import('./default');
+      }).rejects.toThrow('Invalid GROWI custom headers configuration for app 1');
+    });
+
+    it('should throw error when a custom header value contains CR/LF', async () => {
+      // Arrange
+      process.env = {
+        GROWI_APP_NAME_1: 'test-app',
+        GROWI_BASE_URL_1: 'https://example.com',
+        GROWI_API_TOKEN_1: 'token123',
+        GROWI_CUSTOM_HEADERS_1: '{"X-Custom": "value\\r\\nX-Injected: evil"}',
+      };
+
+      // Act & Assert
+      await expect(async () => {
+        await import('./default');
+      }).rejects.toThrow('header "X-Custom" value must not contain CR or LF');
+    });
   });
 
   describe('Invalid configurations', () => {

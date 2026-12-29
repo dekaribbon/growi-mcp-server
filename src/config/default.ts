@@ -11,6 +11,8 @@ const GROWI_HTTP_AUTH_USERNAME_PREFIX = 'GROWI_HTTP_AUTH_USERNAME_';
 const GROWI_HTTP_AUTH_PASSWORD_PREFIX = 'GROWI_HTTP_AUTH_PASSWORD_';
 // Optional custom HTTP headers for GROWI instances (e.g. Cloudflare Access credentials).
 const GROWI_CUSTOM_HEADERS_PREFIX = 'GROWI_CUSTOM_HEADERS_';
+// RFC 7230 header field-name token; rejects ':' and CR/LF among other separators.
+const HEADER_NAME_PATTERN = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 
 // Define schema for environment variables
 const envSchema = z
@@ -88,12 +90,21 @@ const envSchema = z
           if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
             throw new Error('must be a JSON object');
           }
+          const headerEntries: [string, string][] = [];
           for (const [key, value] of Object.entries(parsed)) {
             if (typeof value !== 'string') {
-              throw new Error(`header "${key}" must be a string`);
+              throw new Error(`header ${JSON.stringify(key)} must be a string`);
             }
+            if (!HEADER_NAME_PATTERN.test(key)) {
+              throw new Error(`header name ${JSON.stringify(key)} is invalid`);
+            }
+            if (/[\r\n]/.test(value)) {
+              throw new Error(`header ${JSON.stringify(key)} value must not contain CR or LF`);
+            }
+            headerEntries.push([key, value]);
           }
-          customHeaders = parsed as Record<string, string>;
+          // Rebuild instead of reusing the parsed object so keys like "__proto__" stay plain own properties.
+          customHeaders = Object.fromEntries(headerEntries);
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
           throw new Error(`Invalid GROWI custom headers configuration for app ${num} (${customHeadersKey}): ${message}`);
