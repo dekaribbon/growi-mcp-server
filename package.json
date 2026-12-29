@@ -1,6 +1,6 @@
 {
   "name": "@growi/mcp-server",
-  "version": "1.7.1",
+  "version": "1.9.0",
   "description": "A Model Context Protocol (MCP) server that connects AI models to GROWI wiki content. Enables LLMs to search and retrieve information from your organization's knowledge base for accurate, context-aware responses.",
   "type": "module",
   "license": "MIT",
@@ -44,7 +44,7 @@
     "@changesets/changelog-github": "^0.7.0",
     "@changesets/cli": "^2.31.1",
     "@growi/core": "^2.3.2",
-    "@growi/sdk-typescript": "^1.14.0",
+    "@growi/sdk-typescript": "^1.17.0",
     "@tsconfig/node22": "^22.0.2",
     "@types/node": "^20.11.30",
     "@vercel/ncc": "^0.38.3",

@@ -195,8 +195,13 @@ npx skills update
 
 ### コメント・ディスカッション
 - `getComments` - ページのコメントを取得
-- `addComment` - ページにコメントを追加
+- `addComment` - ページにコメントを追加、またはコメントに返信
 - `removeComment` - ページのコメントを削除
+- `addInlineComment` - ページの markdown の一部を指定してインラインコメントを追加 (GROWI v8.0.13 以降が必要)
+- `replyToInlineComment` - インラインコメントに返信
+- `updateInlineComment` / `updateInlineCommentReply` - インラインコメント、またはその返信を編集
+- `resolveInlineComment` - インラインコメントのスレッドを解決済みにする、または再開する
+- `removeInlineComment` / `removeInlineCommentReply` - インラインコメント (返信ごと)、または返信 1 件を削除
 
 ### リビジョン管理
 - `listRevisions` - ページの編集履歴を取得（リビジョン本文は省略され、代わりに bodyLength を返却）
